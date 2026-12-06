@@ -46,6 +46,13 @@ const vehicles = [
     image: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1200&q=85',
     alt: 'SUV traveling along a scenic road',
   },
+  {
+    category: 'suvs', make: 'Porsche', model: 'Cayenne', year: 2020, price: 59300, mileage: 46000,
+    vin: '4S4BTGPD8N3123446', exterior: 'Autumn Gray', interior: 'Gray', transmission: 'CVT', fuel: 'Gasoline', featured: false,
+    description: 'A practical wagon-style SUV with generous cargo room and confidence for changing road conditions.',
+    image: 'https://unsplash.com/photos/white-sedan-on-road-90zCccyANiU',
+    alt: 'SUV traveling along a scenic road',
+  },
 ];
 
 const client = await pool.connect();

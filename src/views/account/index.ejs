@@ -12,7 +12,11 @@
         <% }) %>
       </ul>
     <% } else { %><p>You have not submitted a service request yet.</p><% } %>
-    <% if (serviceRequests.length) { %><a class="button" href="/account/service-requests/new">Request service</a><% } else { %><p><a href="/account/vehicles/new">Add your vehicle</a> to submit a service request.</p><% } %>
+    <% if (serviceRequests.length) { %>
+      <a class="button" href="/account/service-requests/new">Request service</a>
+    <% } else { %>
+      <p><a href="/account/vehicles/new">Add your vehicle</a> to submit a service request.</p>
+    <% } %>
   </section>
 </main>
 <%- include('../partials/footer') %>
