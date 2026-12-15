@@ -1,0 +1,19 @@
+<%- include('../partials/head', { title: 'Moderate reviews' }) %>
+<%- include('../partials/header') %>
+<main>
+  <h1>Moderate reviews</h1>
+  <% if (reviews.length) { %>
+    <% reviews.forEach((review) => { %>
+      <article class="review">
+        <h2><a href="/vehicles/<%= review.vehicle_id %>"><%= review.vehicle_label %></a></h2>
+        <p><%= review.rating %> out of 5 · by <%= review.reviewer_name %> · <%= review.created_at.toLocaleDateString() %> · <%= review.is_approved ? 'Visible' : 'Hidden' %></p>
+        <h3><%= review.title || 'Review' %></h3><p><%= review.body %></p>
+        <form action="/employee/reviews/<%= review.id %>/delete" method="post">
+          <%- include('../partials/csrf') %>
+          <button type="submit">Delete review</button>
+        </form>
+      </article>
+    <% }) %>
+  <% } else { %><p>There are no reviews to moderate.</p><% } %>
+</main>
+<%- include('../partials/footer') %>

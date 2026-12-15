@@ -1,0 +1,21 @@
+<%- include('../partials/head', { title: 'Contact messages' }) %>
+<%- include('../partials/header') %>
+<main>
+  <h1>Contact messages</h1>
+  <% if (messages.length) { %>
+    <table>
+      <thead><tr><th>Received</th><th>From</th><th>Subject</th><th>Status</th></tr></thead>
+      <tbody>
+        <% messages.forEach((message) => { %>
+          <tr>
+            <td><%= message.created_at.toLocaleDateString() %></td>
+            <td><%= message.name %> · <%= message.email %></td>
+            <td><a href="/employee/contact-messages/<%= message.id %>"><%= message.subject %></a></td>
+            <td><%= message.status %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } else { %><p>No contact messages found.</p><% } %>
+</main>
+<%- include('../partials/footer') %>

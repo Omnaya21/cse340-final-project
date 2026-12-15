@@ -1,0 +1,23 @@
+<%- include('../partials/head', { title: 'Respond to contact message' }) %>
+<%- include('../partials/header') %>
+<main>
+  <p><a href="/employee/contact-messages">Back to messages</a></p>
+  <h1><%= message.subject %></h1>
+  <% if (error) { %><p class="form-error" role="alert"><%= error %></p><% } %>
+  <p>From <%= message.name %> &lt;<%= message.email %>&gt; · <%= message.created_at.toLocaleString() %></p>
+  <p><%= message.message %></p>
+  <p>This response is saved in the dealership system. The application does not send it by email.</p>
+  <form action="/employee/contact-messages/<%= message.id %>" method="post">
+    <%- include('../partials/csrf') %>
+    <label for="staff_response">Response / internal reply note</label>
+    <textarea id="staff_response" name="staff_response" rows="6"><%= message.staff_response || '' %></textarea>
+    <label for="status">Status</label>
+    <select id="status" name="status" required>
+      <% allowedStatuses.forEach((status) => { %>
+        <option value="<%= status %>" <%= message.status === status ? 'selected' : '' %>><%= status %></option>
+      <% }) %>
+    </select>
+    <button type="submit">Save response</button>
+  </form>
+</main>
+<%- include('../partials/footer') %>

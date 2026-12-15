@@ -1,0 +1,30 @@
+<%- include('../partials/head', { title: `Manage request #${serviceRequest.id}` }) %>
+<%- include('../partials/header') %>
+<main>
+  <p><a href="/employee/service-requests">Back to requests</a></p>
+  <h1>Service request #<%= serviceRequest.id %></h1>
+  <p><strong>Customer:</strong> <%= serviceRequest.customer_name %> (<%= serviceRequest.customer_email %>)</p>
+  <p><strong>Vehicle:</strong> <%= serviceRequest.vehicle_label %></p>
+  <p><strong>Service:</strong> <%= serviceRequest.service_type %></p>
+  <p><strong>Customer details:</strong> <%= serviceRequest.description %></p>
+  <% if (error) { %><p class="form-error" role="alert"><%= error %></p><% } %>
+  <form action="/employee/service-requests/<%= serviceRequest.id %>/status" method="post">
+    <%- include('../partials/csrf') %>
+    <label for="status">Update status</label>
+    <select id="status" name="status" required>
+      <% allowedStatuses.forEach((status) => { %>
+        <option value="<%= status %>" <%= serviceRequest.status === status ? 'selected' : '' %>><%= status %></option>
+      <% }) %>
+    </select>
+    <label for="note">Update note (optional)</label>
+    <textarea id="note" name="note" rows="3" maxlength="2000"></textarea>
+    <button type="submit">Save update</button>
+  </form>
+  <h2>History</h2>
+  <ol class="history-list">
+    <% updates.forEach((update) => { %>
+      <li><p><strong><%= update.status %></strong> · <%= update.created_at.toLocaleString() %></p><% if (update.note) { %><p><%= update.note %></p><% } %></li>
+    <% }) %>
+  </ol>
+</main>
+<%- include('../partials/footer') %>

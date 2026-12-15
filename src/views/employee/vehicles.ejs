@@ -1,0 +1,21 @@
+<%- include('../partials/head', { title: 'Edit vehicle details' }) %>
+<%- include('../partials/header') %>
+<main>
+  <h1>Edit vehicle details</h1>
+  <% if (vehicles.length) { %>
+    <table>
+      <thead><tr><th>Vehicle</th><th>Price</th><th>Availability</th><th>Action</th></tr></thead>
+      <tbody>
+        <% vehicles.forEach((vehicle) => { %>
+          <tr>
+            <td><%= vehicle.model_year %> <%= vehicle.make %> <%= vehicle.model %></td>
+            <td><%= Number(vehicle.price).toLocaleString('en-US', { style: 'currency', currency: 'USD' }) %></td>
+            <td><%= vehicle.is_available ? 'Available' : 'Unavailable' %></td>
+            <td><a href="/employee/vehicles/<%= vehicle.id %>/edit">Edit details</a></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } else { %><p>No vehicles are in inventory yet.</p><% } %>
+</main>
+<%- include('../partials/footer') %>

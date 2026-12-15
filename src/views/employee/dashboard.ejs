@@ -1,0 +1,16 @@
+<%- include('../partials/head', { title: 'Employee dashboard' }) %>
+<%- include('../partials/header') %>
+<main>
+  <h1>Employee dashboard</h1>
+  <section class="dashboard-summary">
+    <p>Open service requests: <strong><%= openRequestCount %></strong></p>
+    <p>Messages awaiting reply: <strong><%= openMessageCount %></strong></p>
+  </section>
+  <nav aria-label="Employee tools">
+    <a href="/employee/service-requests">Manage service requests</a>
+    <a href="/employee/reviews">Moderate reviews</a>
+    <a href="/employee/contact-messages">View contact messages</a>
+    <a href="/employee/vehicles">Edit vehicle details</a>
+  </nav>
+</main>
+<%- include('../partials/footer') %>

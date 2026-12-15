@@ -1,0 +1,30 @@
+<%- include('../partials/head', { title: 'Manage service requests' }) %>
+<%- include('../partials/header') %>
+<main>
+  <h1>Service requests</h1>
+  <form action="/employee/service-requests" method="get">
+    <label for="status">Filter by status</label>
+    <select id="status" name="status">
+      <option value="">All statuses</option>
+      <% ['Submitted', 'In Progress', 'Completed'].forEach((status) => { %>
+        <option value="<%= status %>" <%= selectedStatus === status ? 'selected' : '' %>><%= status %></option>
+      <% }) %>
+    </select>
+    <button type="submit">Filter</button>
+  </form>
+  <% if (requests.length) { %>
+    <table>
+      <thead><tr><th>Request</th><th>Customer</th><th>Vehicle</th><th>Status</th><th>Submitted</th></tr></thead>
+      <tbody>
+        <% requests.forEach((request) => { %>
+          <tr>
+            <td><a href="/employee/service-requests/<%= request.id %>">#<%= request.id %> · <%= request.service_type %></a></td>
+            <td><%= request.customer_name %></td><td><%= request.vehicle_label %></td>
+            <td><%= request.status %></td><td><%= request.submitted_at.toLocaleDateString() %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } else { %><p>No service requests found.</p><% } %>
+</main>
+<%- include('../partials/footer') %>
