@@ -1,0 +1,35 @@
+<%- include('../partials/head', { title: 'Manage users' }) %>
+<%- include('../partials/header') %>
+<main>
+  <h1>Users and roles</h1>
+  <% if (error) { %><p class="form-error" role="alert"><%= error %></p><% } %>
+  <% if (success) { %><p class="success" role="status"><%= success %></p><% } %>
+  <% if (users.length) { %>
+    <table>
+      <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Update role</th></tr></thead>
+      <tbody>
+        <% users.forEach((user) => { %>
+          <tr>
+            <td><%= user.full_name %></td><td><%= user.email %></td>
+            <td><%= user.role %></td><td><%= user.created_at.toLocaleDateString() %></td>
+            <td>
+              <% if (user.role !== 'owner') { %>
+                <form action="/owner/users/<%= user.id %>/role" method="post">
+                  <%- include('../partials/csrf') %>
+                  <label class="visually-hidden" for="role-<%= user.id %>">Role for <%= user.full_name %></label>
+                  <select id="role-<%= user.id %>" name="role">
+                    <% ['customer', 'employee'].forEach((role) => { %>
+                      <option value="<%= role %>" <%= user.role === role ? 'selected' : '' %>><%= role %></option>
+                    <% }) %>
+                  </select>
+                  <button type="submit">Save role</button>
+                </form>
+              <% } else { %>Owner account<% } %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } else { %><p>No users found.</p><% } %>
+</main>
+<%- include('../partials/footer') %>

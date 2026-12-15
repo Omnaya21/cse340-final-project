@@ -1,0 +1,21 @@
+<%- include('../partials/head', { title: 'Owner dashboard' }) %>
+<%- include('../partials/header') %>
+<main>
+  <h1>Owner dashboard</h1>
+  <section class="dashboard-summary">
+    <p>Vehicles in inventory: <strong><%= vehicleCount %></strong></p>
+    <p>Registered users: <strong><%= userCount %></strong></p>
+    <p>Open service requests: <strong><%= openRequestCount %></strong></p>
+    <p>Unread contact messages: <strong><%= openMessageCount %></strong></p>
+  </section>
+  <nav aria-label="Owner tools">
+    <a href="/owner/vehicles">Manage inventory</a>
+    <a href="/owner/categories">Manage categories</a>
+    <a href="/owner/users">Manage users and roles</a>
+    <a href="/employee/service-requests">Manage service requests</a>
+    <a href="/employee/reviews">Moderate reviews</a>
+    <a href="/employee/contact-messages">View contact messages</a>
+    <a href="/owner/activity">View system activity</a>
+  </nav>
+</main>
+<%- include('../partials/footer') %>

@@ -1,0 +1,29 @@
+<%- include('../partials/head', { title: 'Manage vehicles' }) %>
+<%- include('../partials/header') %>
+<main>
+  <h1>Vehicle inventory</h1>
+  <p><a class="button" href="/owner/vehicles/new">Add a vehicle</a></p>
+  <% if (vehicles.length) { %>
+    <table>
+      <thead><tr><th>Vehicle</th><th>Category</th><th>Price</th><th>Availability</th><th>Actions</th></tr></thead>
+      <tbody>
+        <% vehicles.forEach((vehicle) => { %>
+          <tr>
+            <td><%= vehicle.model_year %> <%= vehicle.make %> <%= vehicle.model %></td>
+            <td><%= vehicle.category_name %></td>
+            <td><%= Number(vehicle.price).toLocaleString('en-US', { style: 'currency', currency: 'USD' }) %></td>
+            <td><%= vehicle.is_available ? 'Available' : 'Unavailable' %></td>
+            <td>
+              <a href="/owner/vehicles/<%= vehicle.id %>/edit">Edit</a>
+              <form action="/owner/vehicles/<%= vehicle.id %>/delete" method="post" class="inline-form">
+                <%- include('../partials/csrf') %>
+                <button type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } else { %><p>No vehicles are in inventory yet.</p><% } %>
+</main>
+<%- include('../partials/footer') %>

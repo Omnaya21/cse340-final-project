@@ -9,6 +9,7 @@ import { loadCurrentUser } from "./src/middleware/currentUser.js";
 import authRoutes from "./src/routes/authRoutes.js";
 import accountRoutes from "./src/routes/accountRoutes.js";
 import employeeRoutes from "./src/routes/employeeRoutes.js";
+import ownerRoutes from "./src/routes/ownerRoutes.js";
 import publicRoutes from "./src/routes/publicRoutes.js";
 import connectPgSimple from "connect-pg-simple";
 
@@ -60,6 +61,7 @@ app.use("/", publicRoutes);
 app.use("/auth", authRoutes);
 app.use("/account", accountRoutes);
 app.use('/employee', employeeRoutes);
+app.use('/owner', ownerRoutes);
 
 /**
  * Error Handling

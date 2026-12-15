@@ -1,0 +1,18 @@
+<%- include('../partials/head', { title: category ? 'Edit category' : 'Add category' }) %>
+<%- include('../partials/header') %>
+<main>
+  <p><a href="/owner/categories">Back to categories</a></p>
+  <h1><%= category ? 'Edit category' : 'Add a category' %></h1>
+  <% if (error) { %><p class="form-error" role="alert"><%= error %></p><% } %>
+  <form action="<%= formAction %>" method="post">
+    <%- include('../partials/csrf') %>
+    <label for="name">Name</label>
+    <input id="name" name="name" maxlength="80" required value="<%= formData?.name ?? category?.name ?? '' %>">
+    <label for="slug">URL slug</label>
+    <input id="slug" name="slug" maxlength="100" pattern="[a-z0-9-]+" required value="<%= formData?.slug ?? category?.slug ?? '' %>">
+    <label for="description">Description</label>
+    <textarea id="description" name="description" rows="4"><%= formData?.description ?? category?.description ?? '' %></textarea>
+    <button type="submit"><%= category ? 'Save category' : 'Add category' %></button>
+  </form>
+</main>
+<%- include('../partials/footer') %>

@@ -1,0 +1,26 @@
+<%- include('../partials/head', { title: 'Manage categories' }) %>
+<%- include('../partials/header') %>
+<main>
+  <h1>Vehicle categories</h1>
+  <% if (error) { %><p class="form-error" role="alert"><%= error %></p><% } %>
+  <form action="/owner/categories" method="post">
+    <%- include('../partials/csrf') %>
+    <h2>Add category</h2>
+    <label for="name">Name</label><input id="name" name="name" required maxlength="80">
+    <label for="slug">URL slug</label><input id="slug" name="slug" required maxlength="100" pattern="[a-z0-9-]+">
+    <label for="description">Description</label><textarea id="description" name="description" rows="3"></textarea>
+    <button type="submit">Add category</button>
+  </form>
+  <h2>Current categories</h2>
+  <% if (categories.length) { %>
+    <ul>
+      <% categories.forEach((category) => { %>
+        <li><strong><%= category.name %></strong> (<code><%= category.slug %></code>) — <%= category.vehicle_count %> vehicles
+          <a href="/owner/categories/<%= category.id %>/edit">Edit</a>
+          <form action="/owner/categories/<%= category.id %>/delete" method="post" class="inline-form"><%- include('../partials/csrf') %><button type="submit">Delete</button></form>
+        </li>
+      <% }) %>
+    </ul>
+  <% } else { %><p>No categories have been created yet.</p><% } %>
+</main>
+<%- include('../partials/footer') %>

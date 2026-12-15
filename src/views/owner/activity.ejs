@@ -1,0 +1,22 @@
+<%- include('../partials/head', { title: 'System activity' }) %>
+<%- include('../partials/header') %>
+<main>
+  <h1>System activity</h1>
+  <% if (activity.length) { %>
+    <table>
+      <thead><tr><th>When</th><th>Who</th><th>Action</th><th>Record</th><th>Details</th></tr></thead>
+      <tbody>
+        <% activity.forEach((entry) => { %>
+          <tr>
+            <td><%= entry.created_at.toLocaleString() %></td>
+            <td><%= entry.actor_name || 'Former user / system' %></td>
+            <td><%= entry.action %></td>
+            <td><%= entry.entity_type %><%= entry.entity_id ? ` #${entry.entity_id}` : '' %></td>
+            <td><%= JSON.stringify(entry.details) %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } else { %><p>No activity has been recorded yet.</p><% } %>
+</main>
+<%- include('../partials/footer') %>
